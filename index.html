@@ -280,3 +280,7 @@ document.addEventListener('pointerdown',e=>{
 try{const saved=localStorage.getItem('chernihiv-rules-language');if(DATA[saved])lang=saved}catch{}renderHome();$('language').showModal();
 let glassFrame=0;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const card=e.target.closest('.tile');if(!card)return;cancelAnimationFrame(glassFrame);const x=e.clientX,y=e.clientY;glassFrame=requestAnimationFrame(()=>{const r=card.getBoundingClientRect();card.style.setProperty('--glass-x',((x-r.left)/r.width*100)+'%');card.style.setProperty('--glass-y',((y-r.top)/r.height*100)+'%')})},{passive:true});
 </script></body></html>
+<script>
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('selectstart', e => e.preventDefault());
+</script>
